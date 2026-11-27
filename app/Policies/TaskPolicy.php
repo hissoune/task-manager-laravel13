@@ -54,7 +54,30 @@ class TaskPolicy
         return $user->role === UserRole::EMPLOYEE
             && $task->assigned_to === $user->id;
         }
+    /**
+     * Determine whether the user can assign that task.
+     */
+    public function assign(User $user, Task $task): bool
+    {
+        if ($user->role === UserRole::SUPERVISOR) {
+            return $task->created_by === $user->id;
+            }
 
+            return false;
+
+    }
+    /**
+     * Determine whether the user can update the status of that task.
+     */
+    public function updateStatus(User $user, Task $task): bool
+    {
+        if ($user->role === UserRole::EMPLOYEE) {
+            return $task->assigned_to === $user->id;
+            }
+
+            return false;
+
+    }
     /**
      * Determine whether the user can delete the model.
      */

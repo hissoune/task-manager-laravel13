@@ -30,7 +30,7 @@ class StoreTaskRequest extends FormRequest
             'description' => ['nullable', 'string'],
 
             'assigned_to' => [
-                'required',
+                'optional',
                 'uuid',
                 Rule::exists('users', 'id')
                     ->where('role', UserRole::EMPLOYEE->value),

@@ -15,6 +15,7 @@ protected $fillable = [
         'title',
         'description',
         'status',
+        'completion_summary',
         'assigned_to',
         'created_by',
         'due_date',
